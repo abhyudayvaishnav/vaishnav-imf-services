@@ -1,5 +1,5 @@
-// Public Supabase project settings only. Never put a service_role key or database password here.
+// Public Supabase project settings only. Never put a secret key or database password here.
 window.VAISHNAV_CONFIG = {
-  supabaseUrl: "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE",
-  supabaseAnonKey: "PASTE_YOUR_SUPABASE_ANON_KEY_HERE"
+  supabaseUrl: "https://nfmzmombgahzqwuoabvd.supabase.co",
+  supabaseAnonKey: "sb_publishable_FLG8WIhHg6heX6YtQ0dlNA_WaAm8Sir"
 };
