@@ -290,3 +290,21 @@
     if (error) document.querySelector("#admin-message").textContent = error.message;
     else location.href = "index.html";
   });
+
+
+  // Show the admin entry point only to accounts listed in admin_users.
+  const memberAdminLink = document.querySelector("#member-email");
+  if (memberAdminLink && client) (async () => {
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) return;
+    const { data } = await client.from("admin_users").select("user_id")
+      .eq("user_id", session.user.id).maybeSingle();
+    if (!data) return;
+    const heading = document.querySelector(".member-heading");
+    if (!heading) return;
+    const link = document.createElement("a");
+    link.className = "btn btn-light";
+    link.href = "admin.html";
+    link.textContent = "Open admin dashboard →";
+    heading.append(link);
+  })();
