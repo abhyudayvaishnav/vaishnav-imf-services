@@ -85,10 +85,54 @@
   const dashboard = document.querySelector("#member-email");
   if (dashboard) (async () => {
     if (!client) { dashboard.textContent = "Account services are not configured."; return; }
-    const { data: { session } } = await client.auth.getSession();
-    if (!session) { location.replace("login.html"); return; }
-    dashboard.textContent = `Signed in as ${session.user.email}`;
+    const { data: { session }, error } = await client.auth.getSession();
+    if (error || !session) { location.replace("login.html"); return; }
+    const user = session.user;
+    const fullName = user.user_metadata?.full_name || "Member";
+    dashboard.textContent = user.email || "";
+    const name = document.querySelector("#profile-name");
+    const email = document.querySelector("#profile-email");
+    const created = document.querySelector("#profile-created");
+    const welcome = document.querySelector("#welcome-name");
+    if (name) name.value = fullName === "Member" ? "" : fullName;
+    if (email) email.textContent = user.email || "—";
+    if (created) created.textContent = user.created_at ? new Date(user.created_at).toLocaleDateString(undefined, {year:"numeric",month:"long",day:"numeric"}) : "—";
+    if (welcome) welcome.textContent = fullName;
   })();
+
+  const profileForm = document.querySelector("#profile-form");
+  if (profileForm) profileForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!requireConfig(profileForm)) return;
+    const name = String(new FormData(profileForm).get("name") || "").trim();
+    if (!name || name.length > 100) return message(profileForm, "Enter a name between 1 and 100 characters.", "error");
+    const button = profileForm.querySelector('button[type="submit"]');
+    button.disabled = true;
+    const { data, error } = await client.auth.updateUser({ data: { full_name: name } });
+    button.disabled = false;
+    if (error) return message(profileForm, error.message, "error");
+    const welcome = document.querySelector("#welcome-name");
+    if (welcome) welcome.textContent = data.user.user_metadata?.full_name || name;
+    message(profileForm, "Your profile has been updated.", "success");
+  });
+
+  const passwordForm = document.querySelector("#password-form");
+  if (passwordForm) passwordForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!requireConfig(passwordForm)) return;
+    const data = new FormData(passwordForm);
+    const password = String(data.get("password") || "");
+    const confirm = String(data.get("confirm-password") || "");
+    if (password.length < 10) return message(passwordForm, "Use at least 10 characters for your new password.", "error");
+    if (password !== confirm) return message(passwordForm, "The passwords do not match.", "error");
+    const button = passwordForm.querySelector('button[type="submit"]');
+    button.disabled = true;
+    const { error } = await client.auth.updateUser({ password });
+    button.disabled = false;
+    if (error) return message(passwordForm, error.message, "error");
+    passwordForm.reset();
+    message(passwordForm, "Your password has been changed.", "success");
+  });
 
   const logout = document.querySelector("#logout-button");
   if (logout) logout.addEventListener("click", async () => {
