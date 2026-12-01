@@ -184,8 +184,6 @@
     if (error) document.querySelector("#dashboard-message").textContent = error.message;
     else location.href = "index.html";
   });
-})();
-
 
   // Admin dashboard: server-side RLS and column grants enforce access.
   const adminList = document.querySelector("#admin-enquiries");
@@ -308,3 +306,5 @@
     link.textContent = "Open admin dashboard →";
     heading.append(link);
   })();
+
+})();
