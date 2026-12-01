@@ -23,3 +23,34 @@ with check (
 
 -- Intentionally create NO SELECT, UPDATE, or DELETE policies for public users.
 -- Review and access enquiries only through the Supabase dashboard with an authorized admin account.
+
+
+-- Vaishnav IMF Services: secure per-user enquiry history
+-- Run this in the Supabase SQL Editor after the initial enquiries table has been created.
+
+alter table public.enquiries
+  add column if not exists user_id uuid references auth.users(id) on delete set null;
+
+create index if not exists enquiries_user_id_created_at_idx
+  on public.enquiries (user_id, created_at desc);
+
+alter table public.enquiries enable row level security;
+
+drop policy if exists "Anyone can submit a general enquiry" on public.enquiries;
+drop policy if exists "Visitors can submit anonymous enquiries" on public.enquiries;
+drop policy if exists "Members can submit their own enquiries" on public.enquiries;
+drop policy if exists "Members can read their own enquiries" on public.enquiries;
+
+create policy "Visitors can submit anonymous enquiries"
+on public.enquiries for insert to anon
+with check (user_id is null);
+
+create policy "Members can submit their own enquiries"
+on public.enquiries for insert to authenticated
+with check (user_id = (select auth.uid()));
+
+create policy "Members can read their own enquiries"
+on public.enquiries for select to authenticated
+using (user_id = (select auth.uid()));
+
+-- No public UPDATE or DELETE policy is created.
