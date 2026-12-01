@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/><title>Admin dashboard | Vaishnav IMF Services</title>
+<link rel="stylesheet" href="./styles.css"/><link rel="stylesheet" href="./theme.css"/>
+</head>
+<body class="auth-page">
+<a class="brand auth-brand" href="./index.html"><span class="brand-mark">V</span><span>VAISHNAV <small>IMF SERVICES</small></span></a>
+<main class="member-dashboard admin-dashboard">
+<header class="member-heading"><div><div class="section-kicker">AUTHORISED ADMIN AREA</div><h1>Enquiry <em>management</em></h1><p class="muted">Review general website and business enquiries submitted through this site.</p></div><button class="btn" id="admin-logout" type="button">Log out <span>→</span></button></header>
+<section class="member-card"><div class="admin-toolbar"><div><div class="section-kicker">INBOX</div><h2>All enquiries</h2></div><div class="admin-controls"><label for="admin-status-filter">Filter by status<select id="admin-status-filter"><option value="All">All statuses</option><option value="Received">Received</option><option value="In review">In review</option><option value="Responded">Responded</option><option value="Closed">Closed</option></select></label><button class="btn btn-light" id="admin-refresh" type="button">Refresh</button></div></div>
+<p id="admin-summary" class="muted" aria-live="polite">Checking administrator access…</p><div id="admin-enquiries" class="admin-enquiry-list" aria-live="polite">Loading enquiries…</div></section>
+<section class="member-card member-notice"><div class="section-kicker">ADMIN NOTICE</div><h2>Scope of this dashboard</h2><p>This dashboard is limited to managing general website enquiries. It does not support insurance product purchase, policy servicing, advice, recommendations or solicitation. Keep enquiry responses within the website's current informational scope.</p></section>
+<p class="form-message" id="admin-message" aria-live="polite"></p><a class="back-link" href="./dashboard.html">← Back to member area</a>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script><script src="./app.js"></script>
+</body></html>
