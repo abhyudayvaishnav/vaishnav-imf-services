@@ -273,7 +273,7 @@
         return;
       }
       enquiries = data || [];
-      summary.textContent = enquiries.length + " enquiry" + (enquiries.length === 1 ? "" : "ies") + " found. Showing up to 200 most recent.";
+      summary.textContent = enquiries.length + (enquiries.length === 1 ? " enquiry" : " enquiries") + " found. Showing up to 200 most recent.";
       render();
     };
     filter.addEventListener("change", render);
@@ -298,13 +298,8 @@
     const { data } = await client.from("admin_users").select("user_id")
       .eq("user_id", session.user.id).maybeSingle();
     if (!data) return;
-    const heading = document.querySelector(".member-heading");
-    if (!heading) return;
-    const link = document.createElement("a");
-    link.className = "btn btn-light";
-    link.href = "admin.html";
-    link.textContent = "Open admin dashboard →";
-    heading.append(link);
+    const link = document.querySelector("#member-admin-link");
+    if (link) link.hidden = false;
   })();
 
 })();
