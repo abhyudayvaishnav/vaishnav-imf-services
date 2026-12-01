@@ -142,7 +142,7 @@
     const { data: { session } } = await client.auth.getSession();
     if (!session) { historyList.textContent = "Please log in to view your enquiries."; return; }
     const { data, error } = await client.from("enquiries")
-      .select("id, topic, message, created_at")
+      .select("id, topic, message, status, created_at")
       .eq("user_id", session.user.id)
       .order("created_at", { ascending: false })
       .limit(50);
@@ -166,6 +166,10 @@
       date.dateTime = item.created_at;
       date.textContent = new Date(item.created_at).toLocaleDateString(undefined, {year:"numeric",month:"short",day:"numeric"});
       heading.append(topic,date);
+      const status = document.createElement("span");
+      status.className = "history-status";
+      status.textContent = item.status || "Received";
+      heading.append(status);
       const body = document.createElement("p");
       body.textContent = item.message;
       article.append(heading,body);
