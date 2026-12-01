@@ -46,3 +46,21 @@ body{background:#f5f8fc!important;color:var(--ink)!important}
 .result-breakdown{border-top-color:#496787!important}.result-row{border-bottom-color:#36516e!important;color:#d0ddeb!important}
 .result-row strong{color:#fff!important}.calc-reset{background:#fff!important;color:var(--navy)!important}
 @media(max-width:620px){.nav{background:#fff!important;border-bottom-color:var(--line)!important}.menu-toggle{color:var(--navy)!important}}
+
+/* Member dashboard */
+.member-dashboard{max-width:1050px;margin:0 auto;padding:30px 0 70px}
+.member-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:12px 0 30px}
+.member-heading h1{font:700 clamp(34px,5vw,54px)/1.1 Manrope,sans-serif;letter-spacing:-.055em;margin:14px 0}
+.member-heading h1 em{font-style:normal;color:var(--blue)}
+.member-card{background:#fff;border:1px solid var(--line);padding:28px;margin-bottom:18px;box-shadow:0 10px 30px #12345b08}
+.member-card h2{font:700 23px Manrope;color:var(--navy);margin:10px 0 22px}
+.member-details{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.member-details div{display:grid;gap:8px}.member-details span{font-size:11px;color:var(--muted)}.member-details strong{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.member-details .live-dot{margin-right:7px}
+.member-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.member-form{display:grid;gap:13px}.member-form label{font-size:11px;font-weight:700;color:#425a75}
+.member-form input{display:block;width:100%;padding:13px;margin-top:7px;border:1px solid var(--line);background:#fff;font:13px "DM Sans",sans-serif;color:var(--ink)}
+.member-form input:focus{outline:1px solid var(--blue);border-color:var(--blue)}
+.member-form .btn{justify-self:start}.member-form button:disabled{opacity:.6;cursor:wait}
+.member-notice{background:#edf4fb}.member-notice p{font-size:13px;line-height:1.8;color:var(--muted);margin-bottom:0}
+@media(max-width:700px){.member-dashboard{padding:15px 0 50px}.member-heading{align-items:flex-start;flex-direction:column}.member-details,.member-grid{grid-template-columns:1fr}.member-card{padding:22px}}
