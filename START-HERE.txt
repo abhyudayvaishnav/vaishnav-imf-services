@@ -1,0 +1,22 @@
+VAISHNAV IMF SERVICES — MULTI-PAGE WEBSITE
+
+IMPORTANT: Test the website from the extracted folder, not from the ChatGPT file preview.
+
+MAC:
+1. Extract this ZIP.
+2. Open the vaishnav-imf-services folder.
+3. Double-click START-PREVIEW.command (right-click > Open if macOS asks).
+4. Your browser opens http://127.0.0.1:8000/index.html.
+5. Keep the Terminal window open while browsing.
+
+WINDOWS:
+1. Extract this ZIP.
+2. Open the vaishnav-imf-services folder.
+3. Double-click START-PREVIEW-WINDOWS.bat.
+4. Your browser opens http://127.0.0.1:8000/index.html.
+5. Keep the command window open while browsing.
+
+Each navigation item opens a separate HTML page in the same website folder:
+index.html, about.html, plans.html, calculators.html, how-it-works.html, faq.html, contact.html.
+
+Do not open preview.html in ChatGPT's file viewer to test navigation. That viewer may not serve sibling HTML pages. For deployment, upload the entire extracted folder (all files together) to your static host.
