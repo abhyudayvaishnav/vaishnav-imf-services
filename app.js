@@ -185,3 +185,108 @@
     else location.href = "index.html";
   });
 })();
+
+
+  // Admin dashboard: server-side RLS and column grants enforce access.
+  const adminList = document.querySelector("#admin-enquiries");
+  if (adminList) (async () => {
+    const summary = document.querySelector("#admin-summary");
+    const filter = document.querySelector("#admin-status-filter");
+    const showMessage = text => { const el = document.querySelector("#admin-message"); if (el) el.textContent = text; };
+    if (!client) { adminList.textContent = "Account services are not configured."; return; }
+    const { data: { session }, error: sessionError } = await client.auth.getSession();
+    if (sessionError || !session) { location.replace("login.html"); return; }
+    const { data: membership, error: membershipError } = await client
+      .from("admin_users").select("user_id").eq("user_id", session.user.id).maybeSingle();
+    if (membershipError || !membership) {
+      location.replace("dashboard.html");
+      return;
+    }
+
+    let enquiries = [];
+    const render = () => {
+      const visible = filter.value === "All" ? enquiries : enquiries.filter(item => item.status === filter.value);
+      adminList.replaceChildren();
+      if (!visible.length) {
+        adminList.textContent = filter.value === "All" ? "There are no enquiries yet." : "No enquiries match this status.";
+        return;
+      }
+      visible.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "admin-enquiry";
+        const top = document.createElement("div");
+        top.className = "admin-enquiry-top";
+        const identity = document.createElement("div");
+        const person = document.createElement("strong");
+        person.textContent = item.name || "Unnamed visitor";
+        const email = document.createElement("a");
+        email.href = "mailto:" + (item.email || "");
+        email.textContent = item.email || "No email";
+        identity.append(person, email);
+        const date = document.createElement("time");
+        date.dateTime = item.created_at;
+        date.textContent = new Date(item.created_at).toLocaleString(undefined, {dateStyle:"medium",timeStyle:"short"});
+        top.append(identity, date);
+        const topic = document.createElement("div");
+        topic.className = "admin-enquiry-topic";
+        topic.textContent = item.topic || "General enquiry";
+        const body = document.createElement("p");
+        body.textContent = item.message || "";
+        const controls = document.createElement("div");
+        controls.className = "admin-enquiry-controls";
+        const label = document.createElement("label");
+        label.textContent = "Status";
+        const select = document.createElement("select");
+        ["Received","In review","Responded","Closed"].forEach(status => {
+          const option = document.createElement("option");
+          option.value = status;
+          option.textContent = status;
+          select.append(option);
+        });
+        select.value = item.status || "Received";
+        select.addEventListener("change", async () => {
+          select.disabled = true;
+          const { error } = await client.from("enquiries").update({status:select.value}).eq("id", item.id);
+          select.disabled = false;
+          if (error) {
+            showMessage("Could not update this enquiry status: " + error.message);
+            select.value = item.status || "Received";
+            return;
+          }
+          item.status = select.value;
+          showMessage("Enquiry status updated.");
+          render();
+        });
+        label.append(select);
+        controls.append(label);
+        card.append(top, topic, body, controls);
+        adminList.append(card);
+      });
+    };
+
+    const load = async () => {
+      adminList.textContent = "Loading enquiries…";
+      const { data, error } = await client.from("enquiries")
+        .select("id,name,email,topic,message,status,created_at")
+        .order("created_at", {ascending:false}).limit(200);
+      if (error) {
+        adminList.textContent = "Could not load enquiries. Check the admin database policies.";
+        showMessage(error.message);
+        return;
+      }
+      enquiries = data || [];
+      summary.textContent = enquiries.length + " enquiry" + (enquiries.length === 1 ? "" : "ies") + " found. Showing up to 200 most recent.";
+      render();
+    };
+    filter.addEventListener("change", render);
+    document.querySelector("#admin-refresh").addEventListener("click", load);
+    await load();
+  })();
+
+  const adminLogout = document.querySelector("#admin-logout");
+  if (adminLogout) adminLogout.addEventListener("click", async () => {
+    if (!client) return;
+    const { error } = await client.auth.signOut();
+    if (error) document.querySelector("#admin-message").textContent = error.message;
+    else location.href = "index.html";
+  });
