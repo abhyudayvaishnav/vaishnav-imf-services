@@ -64,3 +64,7 @@ body{background:#f5f8fc!important;color:var(--ink)!important}
 .member-form .btn{justify-self:start}.member-form button:disabled{opacity:.6;cursor:wait}
 .member-notice{background:#edf4fb}.member-notice p{font-size:13px;line-height:1.8;color:var(--muted);margin-bottom:0}
 @media(max-width:700px){.member-dashboard{padding:15px 0 50px}.member-heading{align-items:flex-start;flex-direction:column}.member-details,.member-grid{grid-template-columns:1fr}.member-card{padding:22px}}
+
+
+/* Enquiry history */
+.history-list{display:grid;gap:12px}.history-item{border:1px solid var(--line);padding:18px;background:#fbfdff}.history-item-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.history-item-heading strong{font-size:13px;color:var(--navy)}.history-item-heading time{font-size:11px;color:var(--muted)}.history-status{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);background:#eaf2fb;padding:6px 9px}.history-item p{font-size:13px;line-height:1.7;color:var(--muted);margin:12px 0 0;overflow-wrap:anywhere}.history-list:empty{display:none}
