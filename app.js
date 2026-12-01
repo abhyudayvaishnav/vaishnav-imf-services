@@ -67,11 +67,13 @@
     e.preventDefault();
     if (!client) return message(enquiry, "Enquiry delivery is not connected yet. Please call or WhatsApp us for now.", "error");
     const data = new FormData(enquiry);
+    const { data: { session } } = await client.auth.getSession();
     const payload = {
       name: String(data.get("name")).trim(),
       email: String(data.get("email")).trim(),
       topic: String(data.get("topic")),
-      message: String(data.get("message")).trim()
+      message: String(data.get("message")).trim(),
+      user_id: session?.user?.id || null
     };
     const button = enquiry.querySelector('button[type="submit"]');
     button.disabled = true;
@@ -133,6 +135,43 @@
     passwordForm.reset();
     message(passwordForm, "Your password has been changed.", "success");
   });
+
+  const historyList = document.querySelector("#enquiry-history");
+  if (historyList) (async () => {
+    if (!client) { historyList.textContent = "Enquiry history is unavailable."; return; }
+    const { data: { session } } = await client.auth.getSession();
+    if (!session) { historyList.textContent = "Please log in to view your enquiries."; return; }
+    const { data, error } = await client.from("enquiries")
+      .select("id, topic, message, created_at")
+      .eq("user_id", session.user.id)
+      .order("created_at", { ascending: false })
+      .limit(50);
+    if (error) {
+      historyList.textContent = "Enquiry history is not set up yet. Please complete the database security setup below.";
+      return;
+    }
+    if (!data.length) {
+      historyList.textContent = "No enquiries yet. Any general enquiries you submit while signed in will appear here.";
+      return;
+    }
+    historyList.replaceChildren();
+    data.forEach(item => {
+      const article = document.createElement("article");
+      article.className = "history-item";
+      const heading = document.createElement("div");
+      heading.className = "history-item-heading";
+      const topic = document.createElement("strong");
+      topic.textContent = item.topic;
+      const date = document.createElement("time");
+      date.dateTime = item.created_at;
+      date.textContent = new Date(item.created_at).toLocaleDateString(undefined, {year:"numeric",month:"short",day:"numeric"});
+      heading.append(topic,date);
+      const body = document.createElement("p");
+      body.textContent = item.message;
+      article.append(heading,body);
+      historyList.append(article);
+    });
+  })();
 
   const logout = document.querySelector("#logout-button");
   if (logout) logout.addEventListener("click", async () => {
