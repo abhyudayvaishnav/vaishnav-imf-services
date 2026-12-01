@@ -1,0 +1,48 @@
+/* Vaishnav IMF Services: modern corporate blue / white / red theme */
+:root{--navy:#12345b;--blue:#1e5b99;--red:#d83240;--pale:#edf4fb;--ink:#172b43;--muted:#617287;--line:#dce5ef}
+body{background:#f5f8fc!important;color:var(--ink)!important}
+.site-header{background:#fff!important;border-bottom:1px solid var(--line)!important}
+.brand-mark{background:var(--navy)!important;color:#fff!important;border-radius:10px!important}
+.brand small{color:#71839a!important}.nav{color:#53677f!important}
+.nav a:hover,.login-link:hover,.nav a.active{color:var(--red)!important}
+.nav a.active:after{background:var(--red)!important}
+.btn{background:var(--red)!important;color:#fff!important;border-radius:6px!important;box-shadow:0 8px 20px #d8324024}
+.btn:hover{background:#b92331!important}.btn-light{background:#fff!important;color:var(--navy)!important;border:1px solid var(--line)!important;box-shadow:none}
+.hero,.page-intro,.auth-page{background:linear-gradient(135deg,#edf4fb 0%,#f8fbff 58%,#fff 100%)!important}
+.hero h1 em,.section h2 em,.cta-band h2 em,.auth-panel h1 em,.page-intro h1 em{color:var(--blue)!important}
+.eyebrow,.section-kicker{color:var(--blue)!important}.eyebrow-dot,.live-dot{background:var(--red)!important}
+.hero-text,.intro-grid p,.section-heading>p,.process-head>p,.page-intro p{color:var(--muted)!important}
+.text-link{border-color:#9fb6d0!important;color:var(--navy)!important}
+.note-icon,.card-icon{color:var(--red)!important}.orbit{border-color:#cbd9e8!important}
+.shield-card{background:var(--navy)!important;color:#fff!important;border-color:#31577f!important;box-shadow:0 30px 70px #12345b2b!important}
+.shield-icon{color:#f0a4aa!important}.shield-line{background:#55718e!important}
+.shield-foot{color:#c5d5e6!important}.shield-foot span,.floating-chip span{color:#f07b83!important}
+.floating-chip{border-color:#e3eaf2!important;color:var(--navy)!important}
+.trust-strip,.process,.calc-result-panel,.auth-aside{background:var(--navy)!important;color:#f5f8fc!important}
+.trust-strip strong,.process .section-kicker,.steps b,.result-label,.auth-aside>span{color:#f0a4aa!important}
+.solutions{background:#edf3fa!important}.solution-card,.calc-form-panel,.auth-wrap{background:#fff!important;border-color:var(--line)!important}
+.solution-card:hover{box-shadow:0 18px 40px #12345b14!important}
+.solution-card h3,.steps h3,.calc-form-panel h2{color:var(--navy)!important}
+.solution-card p,.steps p,.muted{color:var(--muted)!important}
+.solution-card a,.link-button{color:var(--blue)!important}.featured,.cta-band{background:#e3edf8!important}
+.steps p,.calc-result-panel>p{color:#d0ddeb!important}.steps>div{border-top-color:#496787!important}
+.cta-band p,.cta-contact small{color:var(--muted)!important}.phone{color:var(--navy)!important}.phone span{color:var(--red)!important}
+.faq-list details{border-bottom-color:var(--line)!important}.faq-list summary span{color:var(--red)!important}
+.faq-list details p{color:var(--muted)!important}.footer{background:#0d2745!important;color:#f4f7fb!important}
+.brand-footer .brand-mark{background:var(--red)!important;color:#fff!important}
+.brand-footer small,.footer>p,.footer-bottom{color:#bdcadd!important}.footer-bottom{border-top-color:#36516e!important}
+.legal{color:#aebed0!important}.auth-wrap{box-shadow:0 25px 80px #12345b14!important}
+.auth-panel label,.enquiry-form label{color:#425a75!important}
+.auth-panel input,.enquiry-form input,.enquiry-form select,.enquiry-form textarea,.calc-field input{border-color:var(--line)!important;color:var(--ink)!important}
+.auth-panel input:focus,.enquiry-form input:focus,.enquiry-form select:focus,.enquiry-form textarea:focus,.calc-field input:focus{border-color:var(--blue)!important;outline-color:var(--blue)!important}
+.auth-switch a,.consent a,.legal-page a:not(.brand){color:var(--blue)!important}
+.enquiry-form{background:#f7faff!important;border-color:var(--line)!important}
+.notice-panel,.calculator-note{background:#edf4fb!important;color:var(--muted)!important}
+.notice-panel p,.calculator-note p{color:var(--muted)!important}
+.calc-tab{border-color:var(--line)!important;color:#53677f!important}
+.calc-tab.active,.calc-tab:hover{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+.calc-form-panel,.calc-result-panel{border-color:var(--line)!important}
+.calc-field label{color:#425a75!important}.calc-field input{background:#fbfdff!important}
+.result-breakdown{border-top-color:#496787!important}.result-row{border-bottom-color:#36516e!important;color:#d0ddeb!important}
+.result-row strong{color:#fff!important}.calc-reset{background:#fff!important;color:var(--navy)!important}
+@media(max-width:620px){.nav{background:#fff!important;border-bottom-color:var(--line)!important}.menu-toggle{color:var(--navy)!important}}
